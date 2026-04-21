@@ -1,0 +1,367 @@
+%% ================================================================
+%% APPENDIX A: Faith-Organisation Coding Codebook
+%% Insert immediately before \end{document} in Ohajionu_Unified_Masters_Report.tex
+%%
+%% Instructions:
+%%   1. Add \usepackage{longtable} to your preamble (already included).
+%%   2. Paste this entire block after your References section,
+%%      replacing the placeholder \appendix comment if present.
+%% ================================================================
+
+\clearpage
+\appendix
+
+\section{Faith Classification Codebook}
+\label{app:codebook}
+
+\begin{singlespace}
+
+\subsection*{FORFA-Aligned Classification of Humanitarian Organisations\\
+Nigeria Northeast and Democratic Republic of Congo\\
+OCHA 3W Operational Presence Datasets}
+
+\vspace{0.5em}
+\noindent\textit{Chukwuemeka Ohajionu \textbar{} Master's Report \textbar{} University of Texas at Austin \textbar{} 2025--2026}
+
+%% ---- A.1 Purpose and Scope ----
+\subsection*{A.1 Purpose and Scope}
+
+This codebook documents the methodology used to classify humanitarian and development organisations in OCHA 3W (Who, What, Where) operational presence datasets for Nigeria Northeast and the Democratic Republic of Congo (DRC) by their religious identity. Classification follows the Framework for Operational Religious Framework Assessment (FORFA) codebook developed by Haynes (2013), adapted for the French-language DRC context and the acronym-heavy Nigeria Northeast dataset.
+
+The coded variable, \texttt{faith\_code}, is the supply-side unit-of-analysis input for a sub-national OLS regression of FBO organisational share on co-religionist population share by administrative unit (LGA in Nigeria; territoire in DRC). This codebook accompanies the supply-side memo and constitutes Appendix A of the Master's Report.
+
+%% ---- A.2 Source Datasets ----
+\subsection*{A.2 Source Datasets}
+
+\begin{table}[H]
+\centering
+\caption*{\textbf{Codebook Source Datasets}}
+\begin{tabular}{p{4.5cm}p{3.5cm}rrl}
+\toprule
+\textbf{Dataset} & \textbf{Coverage} & \textbf{Rows} & \textbf{Unique Orgs} & \textbf{Admin Unit} \\
+\midrule
+Nigeria NE 3W \newline (\texttt{nga\_3w\_master\_\allowbreak{}geolocated.csv}) &
+  Adamawa, Borno, Yobe --- 2019, 2020, 2021, 2025 &
+  15,870 & 402 & LGA (64) \\[4pt]
+DRC Pr\'{e}sence Op\'{e}rationnelle \newline (\texttt{drc\_3w\_master\_\allowbreak{}geolocated.csv}) &
+  26 provinces --- 2015--2025 &
+  42,184 & 3,395 & Territoire (191) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Each row in both datasets represents a single operational presence record: one organisation (Who) active in one sector/cluster (What) in one geographic unit (Where) during one reporting period. The unit of analysis for the OLS is the administrative unit (LGA / territoire), not the individual row.
+
+%% ---- A.3 Classification Categories ----
+\subsection*{A.3 Classification Categories}
+
+Every organisation receives one of four mutually exclusive \texttt{faith\_code} values:
+
+\begin{table}[H]
+\centering
+\caption*{\textbf{Classification Categories}}
+\begin{tabular}{p{2cm}p{5cm}p{6cm}}
+\toprule
+\textbf{Code} & \textbf{Definition} & \textbf{Inclusion Criteria} \\
+\midrule
+\textbf{Christian} &
+  Organisation explicitly founded by, affiliated with, or operating under the mandate of a Christian religious body, tradition, or authority. &
+  Explicit name signal (keyword or manual); confirmed via secondary lookup where required. \\[6pt]
+\textbf{Muslim} &
+  Organisation explicitly founded by, affiliated with, or operating under the mandate of an Islamic religious body, tradition, or authority. &
+  Explicit name signal (Arabic/Islamic keyword); confirmed via secondary lookup where required. \\[6pt]
+\textbf{Secular} &
+  Organisation with no declared or identifiable religious affiliation. Includes UN agencies, bilateral donors, government bodies, and major secular INGOs. &
+  Name keyword (secular INGO list); \texttt{org\_type} = Government or UN Agency; manual entry for well-known secular organisations. \\[6pt]
+\textbf{Ambiguous} &
+  Organisation whose religious identity could not be determined through name-based classification, \texttt{org\_type} signal, or secondary web lookup. Consistent with FORFA's `Unknown/Unverifiable' category. &
+  No keyword match; \texttt{org\_type} not determinative; no verifiable web presence. Retained as Ambiguous rather than guessed. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textit{Note}: Christian and Muslim codes are jointly referred to as FBO (Faith-Based Organisation) in all aggregate analyses. The \texttt{is\_fbo} binary variable equals 1 for Christian or Muslim, 0 otherwise.
+
+%% ---- A.4 Coding Procedure ----
+\subsection*{A.4 Coding Procedure}
+
+Classification proceeds through five sequential passes. An organisation is assigned the code returned by the first pass that produces a definitive result. Passes are applied in the order listed below.
+
+\subsubsection*{Pass 1 --- \texttt{org\_type} Field (Government)}
+
+All organisations where the OCHA-assigned \texttt{org\_type} field equals `Government' are coded Secular. This pass captures state ministries, national commissions, public health boards, and agriculture development programmes that may lack explicit name-based signals. In Nigeria, 35 government entities were resolved by this pass alone.
+
+\subsubsection*{Pass 2 --- \texttt{org\_type} Field (UN Agency / Red Cross)}
+
+Organisations coded as `UN Agency' or `Red Cross/Crescent Movement' in the \texttt{org\_type} field are coded Secular. In DRC, the UN Agency pass resolves a substantial number of French-named UN bodies (PAM, OIM, PNUD, HCR) that might otherwise escape keyword matching.
+
+\subsubsection*{Pass 3 --- Manual Dictionary}
+
+A manually curated dictionary of 180+ organisations (Nigeria) and 60+ organisations (DRC) maps known organisation names and common acronyms to a definitive code. Entries were validated through:
+
+\begin{itemize}
+  \item Organisation websites (primary source)
+  \item Caritas.org, OCHA partner directories, and ReliefWeb profiles
+  \item Academic literature on faith-based humanitarian actors in the Lake Chad Basin and DRC
+  \item Web search for high-frequency ambiguous organisations (top 40 by row count)
+\end{itemize}
+
+\noindent The manual dictionary takes precedence over all keyword-based passes. It is the primary mechanism for resolving acronyms (e.g.\ CCFN = Catholic Caritas Foundation of Nigeria $\rightarrow$ Christian; GPON = GOALPrime Organisation Nigeria $\rightarrow$ Secular) and French-form UN names (e.g.\ PAM, OIM $\rightarrow$ Secular).
+
+\subsubsection*{Pass 4 --- Keyword Classification}
+
+Organisation names not resolved by Passes 1--3 are scanned against language-specific keyword lists using regular expression pattern matching (Python \texttt{re} module, case-insensitive). Separate keyword lists are maintained for Christian signals, Muslim signals, and Secular signals. Keywords are applied in the order: Christian $\rightarrow$ Muslim $\rightarrow$ Secular. An organisation is coded by the first list that produces a match.
+
+\subsubsection*{Pass 5 --- Residual Ambiguous}
+
+Organisations not resolved by any of the above passes are coded Ambiguous. This category is retained analytically and documented transparently rather than imputed or excluded.
+
+%% ---- A.5 Keyword Lists ----
+\subsection*{A.5 Keyword Lists}
+
+Keywords are applied as regular expression patterns to the lower-cased, whitespace-stripped organisation name. Word boundary markers (\texttt{\textbackslash{}b}) are used where necessary to prevent false matches on partial strings.
+
+\subsubsection*{A.5.1 Christian Keywords}
+
+Applied to both Nigeria and DRC datasets:
+
+\begin{longtable}{p{3.5cm}p{5cm}p{4.5cm}}
+\toprule
+\textbf{Pattern} & \textbf{Rationale} & \textbf{Example Matches} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{\textbackslash{}bchrist} & Christ prefix --- covers Christ, Christian, Christoffel & Christian Aid, Christoffel Blindenmission \\[4pt]
+\texttt{\textbackslash{}bcatholic} & Catholic denomination (English) & Catholic Relief Services, Catholic Caritas \\[4pt]
+\texttt{\textbackslash{}bcatholique\textbackslash{}b} & Catholic denomination (French) & Caritas Catholique \\[4pt]
+\texttt{\textbackslash{}bcaritas\textbackslash{}b} & Caritas network --- always Catholic-affiliated & Caritas Nigeria, Caritas Germany \\[4pt]
+\texttt{\textbackslash{}bjesuit\textbackslash{}b} & Society of Jesus & Jesuit Refugee Service \\[4pt]
+\texttt{\textbackslash{}beglise\textbackslash{}b} / \texttt{\textbackslash{}b\'{e}glise\textbackslash{}b} & French: church/congregation & Eglise du Christ au Congo \\[4pt]
+\texttt{\textbackslash{}bpentecot} & Pentecostal denomination prefix & CEPAC (Communaut\'{e} des Eglises Pent\^{e}costistes) \\[4pt]
+\texttt{\textbackslash{}bevangel} / \texttt{\textbackslash{}b\'{e}vangel} & Evangelical denomination prefix & Evangelical Community of Congo \\[4pt]
+\texttt{\textbackslash{}bbaptist} & Baptist denomination (English/French) & Baptist Community of Congo \\[4pt]
+\texttt{\textbackslash{}badventist} & Seventh-day Adventist & ADRA (Adventist Development and Relief Agency) \\[4pt]
+\texttt{\textbackslash{}bmennonite\textbackslash{}b} & Mennonite denomination & Mennonite Central Committee (MCC) \\[4pt]
+\texttt{\textbackslash{}bdiocese\textbackslash{}b} / \texttt{\textbackslash{}bdioc\`{e}se\textbackslash{}b} & Diocese = Catholic/Anglican administrative unit & Diocese of Maiduguri \\[4pt]
+\texttt{\textbackslash{}barm\'{e}e du salut\textbackslash{}b} & French: Salvation Army & ADS --- Arm\'{e}e du Salut \\[4pt]
+\texttt{\textbackslash{}bmission\textbackslash{}b} & Mission in name --- strong Christian signal in DRC context & Mission \'{E}vang\'{e}lique, Mission Catholique \\[4pt]
+\texttt{\textbackslash{}bcepac\textbackslash{}b} & Communaut\'{e} des Eglises Pent\^{e}costistes en Afrique Centrale & 8\`{e}me CEPAC \\[4pt]
+\texttt{\textbackslash{}bwvi\textbackslash{}b} / \texttt{\textbackslash{}bworld vision\textbackslash{}b} & World Vision International --- Christian INGO & WVI, World Vision DRC \\[4pt]
+\texttt{\textbackslash{}becumeni} / \texttt{\textbackslash{}b\'{e}cum\'{e}ni} & Ecumenical = inter-Christian body & Bureau \'{E}cum\'{e}nique d'Appui \\[4pt]
+\texttt{\textbackslash{}bkimbanguist} & Kimbanguist Church --- DRC-origin Christian denomination & Kimbanguist Community \\
+\end{longtable}
+
+\subsubsection*{A.5.2 Muslim Keywords}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{p{3.5cm}p{5cm}p{4.5cm}}
+\toprule
+\textbf{Pattern} & \textbf{Rationale} & \textbf{Example Matches} \\
+\midrule
+\texttt{\textbackslash{}bmuslim\textbackslash{}b} & Muslim in name (English) & Federation of Muslim Women's Associations in Nigeria \\[4pt]
+\texttt{\textbackslash{}bislam} & Islam prefix --- covers Islamic, Islamique & Secours Islamique France, AJID \\[4pt]
+\texttt{\textbackslash{}bmusulman} & French: Muslim (masculine/feminine) & Association des Jeunes Islamiques \\[4pt]
+\texttt{\textbackslash{}bislamique\textbackslash{}b} & French: Islamic (adjectival form) & Centre d'H\'{e}bergement Islamique \\[4pt]
+\texttt{\textbackslash{}baga khan\textbackslash{}b} & Aga Khan Development Network --- Ismaili Muslim & AKDN \\[4pt]
+\texttt{\textbackslash{}bzakat\textbackslash{}b} & Zakat = Islamic obligatory almsgiving & Zakat Foundation \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textit{Important limitation}: Arabic-origin names that do not contain the above signals (e.g.\ personal names used as organisation names such as `Albarka', `Allamin', `Kalthum', `Janna') are not captured by keyword scanning and require manual resolution. In Nigeria, all such cases identified in the top-frequency ambiguous list were manually coded and verified. Systematic undercounting of Islamic FBOs in both datasets is documented as a methodological limitation in Section 7 of the main report.
+
+\subsubsection*{A.5.3 Secular Keywords (Selected)}
+
+Secular keywords capture UN agencies, major secular INGOs, and government-type language. The \texttt{org\_type} passes (Passes 1--2) resolve the majority of UN and government entries before keyword scanning is reached.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{p{4cm}p{4.5cm}p{4.5cm}}
+\toprule
+\textbf{Pattern / \texttt{org\_type}} & \textbf{Rationale} & \textbf{Example} \\
+\midrule
+\texttt{org\_type} = Government & All government bodies coded Secular regardless of name & State Ministry of Health, SPHCDA \\[4pt]
+\texttt{org\_type} = UN Agency & All UN agencies coded Secular (catches French-form names) & Programme Alimentaire Mondial (PAM) \\[4pt]
+\texttt{\textbackslash{}bprogramme alimentaire\textbackslash{}b} / \texttt{\textbackslash{}bpam\textbackslash{}b} & WFP in French & PAM --- Programme Alimentaire Mondial \\[4pt]
+\texttt{\textbackslash{}boim\textbackslash{}b} / \texttt{\textbackslash{}biom\textbackslash{}b} & IOM in French/English & Organisation Internationale pour les Migrations \\[4pt]
+\texttt{\textbackslash{}bmsf\textbackslash{}b} / \texttt{\textbackslash{}bmedecins sans\textbackslash{}b} & M\'{e}decins Sans Fronti\`{e}res & MSF-Belgium, MSF OCG \\[4pt]
+\texttt{\textbackslash{}bcicr\textbackslash{}b} / \texttt{\textbackslash{}bicrc\textbackslash{}b} & ICRC in French/English & CICR, ICRC \\[4pt]
+\texttt{\textbackslash{}bcroix rouge\textbackslash{}b} & French: Red Cross & Croix Rouge du Congo \\[4pt]
+\texttt{\textbackslash{}bministère\textbackslash{}b} & French: ministry & Minist\`{e}re de la Sant\'{e} \\[4pt]
+\texttt{\textbackslash{}bzone de sant\'{e}\textbackslash{}b} & DRC health zone = government administrative unit & Zone de Sant\'{e} de Rutshuru \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% ---- A.6 Manual Override Dictionary ----
+\subsection*{A.6 Manual Override Dictionary --- Selected Entries}
+
+The following table documents selected high-impact manual entries --- organisations that required secondary verification and could not be resolved by keyword or \texttt{org\_type} alone. These represent the most consequential coding decisions in terms of row-count impact.
+
+\subsubsection*{A.6.1 Nigeria --- High-Impact Manual Entries}
+
+\begin{longtable}{p{5cm}p{2.2cm}p{6cm}}
+\toprule
+\textbf{Organisation} & \textbf{Code} & \textbf{Verification Basis} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Catholic Caritas Foundation of Nigeria (CCFN) & \textbf{Christian} & Official website (caritasnigeria.org): `established by the Catholic Bishops' Conference of Nigeria' \\[4pt]
+Ekklesiyar Yan'Uwa a Nigeria (EYN) / variants & \textbf{Christian} & Church of the Brethren in Nigeria --- documented Protestant denomination \\[4pt]
+Samaritan Care / Samaritan Care Foundation & \textbf{Christian} & Name derives from the Good Samaritan parable (Luke 10); confirmed via web lookup \\[4pt]
+ChildVoice Nigeria & \textbf{Christian} & ChildVoice International --- documented Christian development organisation \\[4pt]
+Mary Dinah Foundation & \textbf{Christian} & Both names are biblical (Mary; Dinah, Genesis 34); web confirmation \\[4pt]
+Jireh Doo Foundation & \textbf{Christian} & Jireh = Hebrew name for God (`The Lord Will Provide'); confirmed Christian-founded \\[4pt]
+Janna Health Foundation & \textbf{Muslim} & Janna = Arabic for Islamic paradise; web-confirmed Muslim-founded health NGO \\[4pt]
+Albarka Health Spring Foundation & \textbf{Muslim} & Albarka = Arabic/Hausa `blessing'; confirmed Islamic-affiliated via OCHA partner profile \\[4pt]
+Allamin Foundation for Peace and Development & \textbf{Muslim} & Allamin = Hausa title for trusted Islamic mediator; verified via programme documentation \\[4pt]
+Kalthum Foundation for Peace & \textbf{Muslim} & Kulthum = Islamic female name (daughter of the Prophet); confirmed Muslim-founded \\[4pt]
+GOALPrime Organisation Nigeria (GPON) & \textbf{Secular} & Official website (goalprime.org): `policy-driven humanitarian NGO' --- no religious identity declared \\[4pt]
+NEEM Foundation & \textbf{Secular} & Official website and MacArthur Foundation grant profile: secular crisis response organisation \\[4pt]
+Restoration of Hope Initiative (ROHI) & \textbf{Secular} & Official website: secular education and protection NGO; no religious mandate \\[4pt]
+Nigerian Red Cross Society & \textbf{Secular} & Red Cross movement --- explicitly neutral and non-religious \\
+\end{longtable}
+
+\subsubsection*{A.6.2 DRC --- High-Impact Manual Entries}
+
+\begin{longtable}{p{5cm}p{2.2cm}p{6cm}}
+\toprule
+\textbf{Organisation} & \textbf{Code} & \textbf{Verification Basis} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+MEDAIR / Medair & \textbf{Christian} & Swiss evangelical Christian INGO; founding mandate explicitly Christian \\[4pt]
+Samaritan's Purse & \textbf{Christian} & Evangelical Christian relief and development organisation (Franklin Graham) \\[4pt]
+AVSI / Associazione Volontari per il Servizio Internationale & \textbf{Christian} & Italian Catholic NGO --- founded by members of CL (Communion and Liberation) \\[4pt]
+Bureau \'{E}cum\'{e}nique d'Appui au D\'{e}veloppement & \textbf{Christian} & \'{E}cum\'{e}nique (ecumenical) = inter-church body; confirmed Christian via name and profile \\[4pt]
+Centre Oeucum\'{e}nique pour la Promotion du Monde Rural & \textbf{Christian} & Oeucum\'{e}nique = ecumenical; confirmed Protestant church development arm \\[4pt]
+HEAL Africa / HEAL Afrique & \textbf{Christian} & Health, Education, and Development --- explicitly Christian hospital and development organisation in Goma \\[4pt]
+MCC (Mennonite Central Committee) & \textbf{Christian} & Mennonite denomination relief and development arm \\[4pt]
+SARCAF & \textbf{Secular} & Service d'Accompagnement et de Renforcement des Capacit\'{e}s d'Auto-promotion de la Femme au Sud-Kivu; confirmed secular women's organisation (Christian Aid partner, not a faith body) \\[4pt]
+LOFEPACO & \textbf{Secular} & Ligue des Organisations des Femmes Paysannes du Congo --- secular women farmers league (IFDC documentation) \\[4pt]
+Programme Alimentaire Mondial (PAM) & \textbf{Secular} & French name for WFP --- UN agency; resolved by both \texttt{org\_type} and keyword passes \\[4pt]
+Organisation Internationale pour les Migrations (OIM) & \textbf{Secular} & French name for IOM --- resolved by \texttt{org\_type} = UN Agency \\[4pt]
+Alliance for International Medical Action (ALIMA) & \textbf{Secular} & Secular medical INGO; confirmed via organisational documentation \\[4pt]
+People in Need & \textbf{Secular} & Czech secular humanitarian INGO; no religious mandate \\
+\end{longtable}
+
+%% ---- A.7 Coding Confidence Levels ----
+\subsection*{A.7 Coding Confidence Levels}
+
+Each coded organisation is assigned a \texttt{coding\_confidence} flag:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{p{2cm}p{3.5cm}p{7.5cm}}
+\toprule
+\textbf{Level} & \textbf{Basis} & \textbf{Description} \\
+\midrule
+\textbf{High} & Manual dictionary or \texttt{org\_type} field & Code assigned through explicit secondary verification or structural field (\texttt{org\_type} = Government / UN Agency). Highest reliability. \\[6pt]
+\textbf{Medium} & Keyword match & Code assigned through regular expression keyword match on organisation name. Reliable for organisations with explicit confessional language in their name. Possible false positives for ambiguous keywords (e.g.\ `mission' in a secular context). \\[6pt]
+\textbf{Low} & No signal available & Organisation coded Ambiguous because no determinative signal was found. These organisations are retained in the dataset with an explicit flag and excluded from the primary FBO share denominator in the conservative specification. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% ---- A.8 Treatment of Ambiguous ----
+\subsection*{A.8 Treatment of Ambiguous Organisations in Analysis}
+
+The Ambiguous category is not imputed or converted. Two analytical specifications are reported:
+
+\begin{itemize}
+  \item \textbf{Conservative specification}: Ambiguous organisations excluded from both numerator and denominator. FBO share = FBO orgs / (FBO + Secular orgs). This understates total organisational density but gives the cleanest FBO/Secular contrast.
+  \item \textbf{Inclusive specification}: Ambiguous organisations included in denominator only. FBO share = FBO orgs / all orgs. This is more realistic about total humanitarian presence but produces lower FBO share estimates.
+\end{itemize}
+
+\noindent The high Ambiguous rate in DRC (81\% of unique orgs) reflects the structural character of DRC's 3W data: a large number of small, locally-registered NNGOs with generic development names and minimal web presence. This is documented explicitly as a data limitation and is not treated as a coding failure.
+
+%% ---- A.9 Final Classification Results ----
+\subsection*{A.9 Final Classification Results}
+
+\subsubsection*{A.9.1 Nigeria Northeast}
+
+\begin{table}[H]
+\centering
+\caption*{\textbf{Nigeria Northeast Classification Results}}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Category} & \textbf{Unique Orgs} & \textbf{\% of Total} & \textbf{Row-level Presence} \\
+\midrule
+Christian  & 35  & 8.7\%  & 909    \\
+Muslim     & 8   & 2.0\%  & 184    \\
+\textbf{FBO Total} & \textbf{43} & \textbf{10.7\%} & \textbf{1,093} \\
+Secular    & 143 & 35.6\% & 12,862 \\
+Ambiguous  & 216 & 53.7\% & 1,915  \\
+\textbf{Total} & \textbf{402} & \textbf{100\%} & \textbf{15,870} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection*{A.9.2 DRC}
+
+\begin{table}[H]
+\centering
+\caption*{\textbf{DRC Classification Results}}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Category} & \textbf{Unique Orgs} & \textbf{\% of Total} & \textbf{Row-level Presence} \\
+\midrule
+Christian  & 251   & 7.4\%  & 6,855  \\
+Muslim     & 9     & 0.3\%  & 56     \\
+\textbf{FBO Total} & \textbf{260} & \textbf{7.7\%} & \textbf{6,911} \\
+Secular    & 382   & 11.2\% & 12,362 \\
+Ambiguous  & 2,754 & 81.1\% & 22,911 \\
+\textbf{Total} & \textbf{3,395} & \textbf{100\%} & \textbf{42,128}$^{*}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\small{$^{*}$ 969 rows with organisation = `Autre' (French: `Other') excluded as non-organisational reporting entries.}
+
+%% ---- A.10 Known Limitations ----
+\subsection*{A.10 Known Limitations}
+
+\begin{itemize}
+  \item \textbf{Islamic FBO undercounting (both countries)}: Muslim-affiliated organisations whose names do not contain explicit Arabic or Islamic signals are not captured by keyword scanning. This is especially acute for locally-named organisations in northern Nigeria (names drawn from Hausa/Kanuri languages) and in eastern DRC where Muslim community organisations may use Swahili or Lingala names. The true Muslim FBO share is likely higher than reported.
+  \item \textbf{Multi-org rows (DRC)}: Some rows in the DRC dataset contain concatenated implementer names (e.g.\ `8\`{e}me CEPAC, Caritas, WVI'). These were coded by the first keyword match on the full string. This may inflate Christian FBO counts for those rows while misattributing the row to a single organisation.
+  \item \textbf{Temporal aggregation}: Faith codes are assigned at the organisation level and applied uniformly across all years. Changes in organisational mandate or religious affiliation over the 2015--2025 period are not captured.
+  \item \textbf{Ambiguous rate in DRC (81\%)}: The high Ambiguous rate reflects the structural character of DRC's OCHA 3W data --- a large number of small, locally-registered NNGOs with generic development names and limited web presence. This is not a coding failure but a data limitation inherent to the OCHA reporting framework.
+  \item \textbf{FORFA secondary lookup scope}: Full FORFA protocol calls for exhaustive secondary lookup of all organisations. This codebook applies secondary lookup to all high-frequency ambiguous organisations (top 40 by row count in each country) but not to all 2,754 remaining ambiguous DRC organisations. Expanding the lookup would require sustained primary research beyond the scope of the Master's Report.
+\end{itemize}
+
+%% ---- A.11 Output Files ----
+\subsection*{A.11 Output Files}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{p{6.5cm}p{7cm}}
+\toprule
+\textbf{File} & \textbf{Contents} \\
+\midrule
+\texttt{nga\_3w\_faith\_coded\_v2.csv} & Full Nigeria 3W dataset (15,870 rows) with \texttt{faith\_code} and \texttt{coding\_confidence} columns appended \\[4pt]
+\texttt{drc\_3w\_faith\_coded\_v2.csv} & Full DRC dataset (42,184 rows, excl.\ Autre) with \texttt{faith\_code} and \texttt{coding\_confidence} columns appended \\[4pt]
+\texttt{nga\_org\_faithcodes\_v2.csv} & Org-level lookup table for Nigeria (402 unique orgs) \\[4pt]
+\texttt{drc\_org\_faithcodes\_v2.csv} & Org-level lookup table for DRC (3,395 unique orgs) \\[4pt]
+\texttt{nga\_lga\_summary.csv} & LGA-level aggregation: \texttt{n\_orgs}, \texttt{n\_fbo}, \texttt{n\_secular}, \texttt{fbo\_share} (65 LGAs, pooled) \\[4pt]
+\texttt{drc\_terr\_summary.csv} & Territoire-level aggregation: \texttt{n\_orgs}, \texttt{n\_fbo}, \texttt{n\_secular}, \texttt{fbo\_share} (191 territoires, pooled) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent All replication code (Python and R) is archived at: \url{https://github.com/yourusername/fbo-humanitarian-geography}
+
+%% ---- A.12 Reference ----
+\subsection*{A.12 Reference}
+
+\begin{hangparas}{1.5em}{1}
+Haynes, S. 2013. \textit{Faith-Based Organisations in Humanitarian Programming: A Framework for Analysis}. FORFA Codebook (unpublished manuscript). Primary methodological reference for faith classification categories and coding logic.
+\end{hangparas}
+
+\vspace{1em}
+\noindent All coding was implemented in Python (v3.12) using the \texttt{re} module for regular expression matching and \texttt{pandas} for dataset manipulation. Full replication scripts are provided in Appendices B (R) and C (Python).
+
+\end{singlespace}
